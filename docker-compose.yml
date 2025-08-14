@@ -1,0 +1,71 @@
+services:
+  backend:
+    image: ghcr.io/get-convex/convex-backend:latest
+    container_name: convex-backend
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    ports:
+      - "${PORT:-3210}:3210"
+      - "${SITE_PROXY_PORT:-3211}:3211"
+    volumes:
+      - convex_data:/convex/data
+    environment:
+      # Core Configuration
+      - CONVEX_CLOUD_ORIGIN=${CONVEX_CLOUD_ORIGIN:-http://127.0.0.1:3210}
+      - CONVEX_SITE_ORIGIN=${CONVEX_SITE_ORIGIN:-http://127.0.0.1:3211}
+      
+      # Optional: Database Configuration (defaults to SQLite)
+      # Uncomment and configure for Postgres or MySQL
+      # - DATABASE_URL=${DATABASE_URL}
+      
+      # Optional: S3 Storage Configuration
+      # Uncomment if using S3 for file storage
+      # - AWS_REGION=${AWS_REGION}
+      # - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      # - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      # - S3_STORAGE_EXPORTS_BUCKET=${S3_STORAGE_EXPORTS_BUCKET}
+      # - S3_STORAGE_SNAPSHOT_IMPORTS_BUCKET=${S3_STORAGE_SNAPSHOT_IMPORTS_BUCKET}
+      # - S3_STORAGE_MODULES_BUCKET=${S3_STORAGE_MODULES_BUCKET}
+      # - S3_STORAGE_FILES_BUCKET=${S3_STORAGE_FILES_BUCKET}
+      # - S3_STORAGE_SEARCH_BUCKET=${S3_STORAGE_SEARCH_BUCKET}
+      
+      # Optional: Privacy and Telemetry
+      - REDACT_LOGS_TO_CLIENT=${REDACT_LOGS_TO_CLIENT:-true}
+      - DISABLE_BEACON=${DISABLE_BEACON:-true}
+      
+      # Optional: Performance Configuration
+      # - CONVEX_MAX_WORKERS=${CONVEX_MAX_WORKERS:-4}
+      
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3210/version"]
+      interval: 5s
+      start_period: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - convex-network
+
+  dashboard:
+    image: ghcr.io/get-convex/convex-dashboard:latest
+    container_name: convex-dashboard
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    ports:
+      - "${DASHBOARD_PORT:-6791}:6791"
+    environment:
+      - NEXT_PUBLIC_DEPLOYMENT_URL=${NEXT_PUBLIC_DEPLOYMENT_URL:-http://127.0.0.1:3210}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - convex-network
+
+volumes:
+  convex_data:
+    driver: local
+
+networks:
+  convex-network:
+    driver: bridge

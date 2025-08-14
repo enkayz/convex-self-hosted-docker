@@ -1,0 +1,12 @@
+{
+  "name": "convex-auth-setup",
+  "version": "1.0.0",
+  "description": "Convex Auth setup utilities for self-hosted instances",
+  "type": "module",
+  "scripts": {
+    "generate-keys": "node generateKeys.mjs"
+  },
+  "dependencies": {
+    "jose": "^5.2.0"
+  }
+}
