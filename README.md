@@ -62,7 +62,7 @@ graph TB
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/convex-self-hosted-docker.git
+git clone https://github.com/Walid-Azur/convex-self-hosted-docker.git
 cd convex-self-hosted-docker
 
 # Copy environment template
@@ -285,8 +285,8 @@ AI-powered medical documentation platform:
 ## 📞 Support
 
 - 📧 **Email**: walid@acceleate.com
-- 🐛 **Issues**: [GitHub Issues](https://github.com/your-org/convex-self-hosted-docker/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/your-org/convex-self-hosted-docker/discussions)
+- 🐛 **Issues**: [GitHub Issues](https://github.com/Walid-Azur/convex-self-hosted-docker/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/Walid-Azur/convex-self-hosted-docker/discussions)
 
 ## ⚡ Performance
 

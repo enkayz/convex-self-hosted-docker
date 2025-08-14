@@ -25,7 +25,7 @@ This guide provides detailed instructions for using the Convex Self-Hosted Docke
 
 1. **Clone the Repository**
 ```bash
-git clone https://github.com/your-org/convex-self-hosted-docker.git
+git clone https://github.com/Walid-Azur/convex-self-hosted-docker.git
 cd convex-self-hosted-docker
 ```
 

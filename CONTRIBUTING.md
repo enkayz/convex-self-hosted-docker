@@ -78,7 +78,7 @@ We welcome various types of contributions:
 # Fork the repository on GitHub
 git clone https://github.com/YOUR_USERNAME/convex-self-hosted-docker.git
 cd convex-self-hosted-docker
-git remote add upstream https://github.com/ORIGINAL_ORG/convex-self-hosted-docker.git
+git remote add upstream https://github.com/Walid-Azur/convex-self-hosted-docker.git
 ```
 
 2. **Install Dependencies**
